@@ -12,8 +12,8 @@ body {
 .main__content-container {
   width: 100%;
   margin: 0 auto;
-  max-width: 1440px;
   background-color: #f5f6f7;
+  height: 974px;
 }
 
 .main__content {
@@ -40,6 +40,10 @@ body {
 .main__content-bio {
   width: 600px;
   height: 120px;
+}
+
+.main__results {
+  height: 974px;
 }
 
 .main__results-cards {
