@@ -12,8 +12,6 @@ body {
 .main__content-container {
   width: 100%;
   margin: 0 auto;
-  background-color: #f5f6f7;
-  height: 974px;
 }
 
 .main__content {
@@ -43,7 +41,16 @@ body {
 }
 
 .main__results {
-  height: 974px;
+  background-color: #f5f6f7;
+  padding-bottom: 80px;
+}
+
+.main__results-title {
+  margin-left: 104px;
+  font-size: 40px;
+  width: 706px;
+  height: 46px;
+  padding-top: 80px;
 }
 
 .main__results-cards {
