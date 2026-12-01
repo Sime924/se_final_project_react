@@ -35,7 +35,7 @@ function Main({
             type="button"
             onClick={onShowMore}
           >
-            show more
+            Show more
           </button>
         )}
       </>

@@ -46,15 +46,34 @@ body {
 }
 
 .main__results-title {
-  margin-left: 104px;
+  max-width: 1216px; /* 3 cards x 400px + 2 gaps x 8px */
+  margin: 0 auto;
   font-size: 40px;
-  width: 706px;
-  height: 46px;
-  padding-top: 80px;
+  line-height: 46px;
+  padding: 80px 0 64px;
 }
 
 .main__results-cards {
   display: flex;
   justify-content: center;
   gap: 8px;
+}
+
+.main__show_more-btn {
+  display: block;
+  margin: 64px auto 0;
+  width: 288px;
+  height: 64px;
+  border-radius: 80px;
+  border: none;
+  background-color: #e8e8e8;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  transition: background-color 0.5s ease;
+}
+
+.main__show_more-btn:hover {
+  cursor: pointer;
+  background-color: #d1d1d1;
 }
