@@ -41,6 +41,7 @@ function Header({ handleOpenLoginModal, onSearch }) {
               className="header__input-form"
               onChange={handleInputChange}
               required
+              autoComplete="off"
               placeholder="Enter topic"
             />
             <button type="submit" className="header__search-btn">

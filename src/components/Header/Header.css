@@ -162,16 +162,24 @@ body {
 
 .header__input-form {
   border: none;
-  border-radius: 100px;
   margin-left: 24px;
   margin-right: 40px;
   width: 376px;
-  height: 30px;
+  height: 40px;
   font-size: x-large;
-  caret-color: transparent;
+  line-height: normal;
+  background-color: transparent;
+  caret-color: #000000;
 }
 
 .header__input-form:focus {
   outline: none;
   box-shadow: none;
+}
+
+/* stop the browser's autofill tint from showing behind the text */
+.header__input-form:-webkit-autofill,
+.header__input-form:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  transition: background-color 9999s;
 }
