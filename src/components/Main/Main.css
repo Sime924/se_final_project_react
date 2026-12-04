@@ -56,7 +56,8 @@ body {
 .main__results-cards {
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 .main__show_more-btn {
