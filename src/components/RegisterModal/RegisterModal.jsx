@@ -5,14 +5,20 @@ import ModalWithForm from "../ModalWithForm/ModalWithForm";
 // make error messaging for the register modal
 // create registration complete modal
 
-function RegisterModal({ isOpen, onClose, handleOnSwitchToLogin }) {
+function RegisterModal({
+  isOpen,
+  onClose,
+  handleOnSwitchToLogin,
+  handleRegister,
+}) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [username, setUsername] = useState("");
   const [emailError, setEmailError] = useState("");
 
   const handleEmailChange = (e) => {
-    setEmail(e.target.value);
+    const value = e.target.value;
+    setEmail(value);
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!value) {
@@ -34,7 +40,7 @@ function RegisterModal({ isOpen, onClose, handleOnSwitchToLogin }) {
 
   const handleRegisterModalSubmit = (e) => {
     e.preventDefault();
-    handleSignin({ email, password, username });
+    handleRegister({ email, password, username });
   };
 
   const isFormValid = Boolean(email && password && !emailError);
@@ -82,7 +88,7 @@ function RegisterModal({ isOpen, onClose, handleOnSwitchToLogin }) {
           minLength={8}
           onChange={handlePasswordChange}
           value={password}
-          pattern="(?=.*[a-z])(?=.*[A-Z](?=.*[^A-Za-z0-9]).*"
+          pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9]).*"
           title="Must contain at least 1 uppercase letter, 1 lowercase letter, and 1 special character"
         />
       </label>

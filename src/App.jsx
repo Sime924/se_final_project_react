@@ -10,6 +10,15 @@ import LoginModal from "./components/LoginModal/LoginModal";
 import RegisterModal from "./components/RegisterModal/RegisterModal";
 import RegistrationCompleteModal from "./components/RegistrationCompleteModal/RegistrationCompleteModal";
 
+/* STEP 3 (a) — two import changes:
+
+   1. On line 2, add Navigate to the react-router-dom import:
+      import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+
+   2. Add this new import right below this note:
+      import SavedNews from "./components/SavedNews/SavedNews";
+*/
+
 function App() {
   const [articles, setArticles] = useState([]);
   const [isSearching, setIsSearching] = useState(false);
@@ -22,6 +31,9 @@ function App() {
   const [showRegisterModal, setShowRegisterModal] = useState(false);
   const [showRegistrationCompleteModal, setShowRegistrationCompleteModal] =
     useState(false);
+
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [currentUser, setCurrentUser] = useState(null);
 
   const handleSearch = async (query) => {
     setHasSearched(true);
@@ -60,7 +72,6 @@ function App() {
   const handleOpenRegisterModal = () => {
     setShowRegisterModal(true);
   };
-  //registrationcompleted modal needs implementation once user is registered
   const handleOpenRegistrationCompleteModal = () => {
     setShowRegistrationCompleteModal(true);
   };
@@ -68,8 +79,27 @@ function App() {
   const handleCloseActiveModal = () => {
     setShowLoginModal(false);
     setShowRegisterModal(false);
-    setShowRegistrationCompleteModal;
+    setShowRegistrationCompleteModal(false);
   };
+
+  // RegisterModal passes { email, password, username }.
+  // Add a parameter here when you call your register API in auth.js.
+  const handleRegister = () => {
+    setShowRegisterModal(false);
+    handleOpenRegistrationCompleteModal();
+  };
+
+  const handleSignIn = ({ email }) => {
+    setCurrentUser({ name: email.split("@")[0] });
+    setIsLoggedIn(true);
+    handleCloseActiveModal();
+  };
+
+  const handleSignOut = () => {
+    setCurrentUser(null);
+    setIsLoggedIn(false);
+  };
+
   return (
     <Router>
       <div className="app">
@@ -96,6 +126,19 @@ function App() {
             path="/saved-news"
             element={<div>Saved News Page - Coming Soon!</div>}
           />
+          {/* STEP 3 (b) — in the /saved-news Route just above, replace the
+              element={<div>Saved News Page - Coming Soon!</div>} line with:
+
+              element={
+                isLoggedIn ? (
+                  <SavedNews currentUser={currentUser} />
+                ) : (
+                  <Navigate to="/" replace />
+                )
+              }
+
+              Signed in  -> show the profile page.
+              Signed out -> send them back to the home page. */}
         </Routes>
         <Footer />
         {showLoginModal && (
@@ -103,6 +146,7 @@ function App() {
             isOpen={showLoginModal}
             onClose={handleCloseActiveModal}
             onSwitchToRegister={handleOnSwitchToRegister}
+            handleSignIn={handleSignIn}
           />
         )}
 
@@ -111,6 +155,7 @@ function App() {
             isOpen={showRegisterModal}
             onClose={handleCloseActiveModal}
             handleOnSwitchToLogin={handleOnSwitchToLogin}
+            handleRegister={handleRegister}
           />
         )}
 

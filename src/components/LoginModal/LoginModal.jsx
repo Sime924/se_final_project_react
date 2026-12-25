@@ -77,7 +77,7 @@ function LoginModal({ isOpen, onClose, handleSignIn, onSwitchToRegister }) {
           minLength={8}
           onChange={handlePasswordChange}
           value={password}
-          pattern="(?=.*[a-z])(?=.*[A-Z](?=.*[^A-Za-z0-9]).*"
+          pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9]).*"
           title="Must contain at least 1 uppercase letter, 1 lowercase letter, and 1 special character"
         />
       </label>

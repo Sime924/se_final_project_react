@@ -1,7 +1,7 @@
 import "./RegistrationCompleteModal.css";
 import ModalWithForm from "../ModalWithForm/ModalWithForm";
 
-function RegistrationCompleteModal(isOpen, onClose) {
+function RegistrationCompleteModal({ isOpen, onClose }) {
   return (
     <ModalWithForm isOpen={isOpen} onClose={onClose}>
       <p>Registration completed successfully</p>
