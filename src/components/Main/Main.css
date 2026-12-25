@@ -45,6 +45,9 @@ body {
   padding-bottom: 80px;
 }
 
+.main__results-message {
+}
+
 .main__results-title {
   max-width: 1216px; /* 3 cards x 400px + 2 gaps x 8px */
   margin: 0 auto;

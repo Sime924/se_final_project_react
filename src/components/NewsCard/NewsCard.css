@@ -1,19 +1,21 @@
 .news__card {
   max-width: 400px;
   max-height: 576px;
+  background-color: #ffffff;
+  border-radius: 8px;
 }
 
 .news__card-image_container {
   width: 400px;
   height: 272px;
-  border-radius: 8px;
+  border-radius: 8px 8px 0 0;
   position: relative;
 }
 
 .news__card-image {
   width: 400px;
   height: 272px;
-  border-radius: 8px;
+  border-radius: 8px 8px 0 0;
 }
 
 .news__card-save_btn {
@@ -23,21 +25,45 @@
   top: 24px;
   right: 24px;
   background-color: #ffffff;
+  border-radius: 8px;
+  border: none;
+  background-image: url("../../assets/bookmark.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: pointer;
+}
+
+.news__card-save_btn:hover {
+  background-image: url("../../assets/bookmark_hover.svg");
 }
 
 .news__card-content {
+  margin-top: 20px;
+  margin-left: 24px;
 }
 
 .news__card-date {
+  color: #b6bcbf;
+  width: 149px;
+  height: 24px;
 }
 
 .news__card-title {
+  width: 352px;
+  height: 60px;
 }
 
 .news__card-description {
+  margin-top: 16px;
+  width: 352px;
+  height: 110px;
 }
 
 .news__card-source {
+  width: 121px;
+  height: 20px;
+  color: #b6bcbf;
+  margin-bottom: 24px;
 }
 
 .news__card-link {
