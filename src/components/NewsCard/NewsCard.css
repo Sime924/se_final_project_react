@@ -37,6 +37,11 @@
   background-image: url("../../assets/bookmark_hover.svg");
 }
 
+.news__card-save_btn_active,
+.news__card-save_btn_active:hover {
+  background-image: url("../../assets/bookmark_clicked.svg");
+}
+
 .news__card-content {
   margin-top: 20px;
   margin-left: 24px;

@@ -1,10 +1,9 @@
+import { useState } from "react";
 import "./NewsCard.css";
 
 function Newscard({ article }) {
+  const [isSaved, setIsSaved] = useState(false);
   const { title, description, url, urlToImage, publishedAt, source } = article;
-
-  // style newsCards for the main page
-  //fix problem with footer overlapping
 
   const formattedDate = new Date(publishedAt).toLocaleDateString("en-US", {
     year: "numeric",
@@ -22,8 +21,9 @@ function Newscard({ article }) {
         />
         <button
           type="button"
-          className="news__card-save_btn"
+          className={`news__card-save_btn ${isSaved ? "news__card-save_btn_active" : ""}`}
           aria-label="Save article"
+          onClick={() => setIsSaved(!isSaved)}
         />
       </div>
       <div className="news__card-content">
