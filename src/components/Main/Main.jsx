@@ -1,6 +1,7 @@
 import "./Main.css";
 import mainLogo from "../../assets/author-bio_img 2.jpeg";
 import Newscard from "../NewsCard/NewsCard";
+import notFoundImg from "../../assets/not-found-logo.svg";
 
 function Main({
   articles,
@@ -20,10 +21,25 @@ function Main({
       return <p className="main__results-message">{searchError}</p>;
     }
     if (articles.length === 0) {
-      return <p className="main__results-message">Nothing Found</p>;
+      return (
+        <div className="main__not_found">
+          <img
+            className="main__not_found-img"
+            src={notFoundImg}
+            alt="Nothing Found"
+          />
+          <h3 className="main__not_found-title">Nothing Found</h3>
+          <p className="main__not_found-text">
+            {" "}
+            Sorry, but nothing matched <br />
+            your search terms.
+          </p>
+        </div>
+      );
     }
     return (
       <>
+        <h2 className="main__results-title">Search Results</h2>
         <div className="main__results-cards">
           {articles.slice(0, visibleCount).map((article) => (
             <Newscard key={article.url} article={article} />
@@ -45,10 +61,7 @@ function Main({
   return (
     <div className="main__content-container">
       {hasSearched && (
-        <section className="main__results">
-          <h2 className="main__results-title">Search Results</h2>
-          {renderResults()}
-        </section>
+        <section className="main__results">{renderResults()}</section>
       )}
       <div className="main__content">
         <img className="main__bio-img" src={mainLogo} alt="bio pic" />
